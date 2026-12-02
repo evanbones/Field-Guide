@@ -5,6 +5,7 @@ import com.evandev.fieldguide.api.GuideEntry;
 import com.evandev.fieldguide.client.ClientFieldGuideManager;
 import com.evandev.fieldguide.client.scan.FieldGuideScanner;
 import com.evandev.fieldguide.config.ClientConfig;
+import com.evandev.fieldguide.util.EntityParts;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -38,7 +39,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.boss.EnderDragonPart;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
@@ -52,7 +52,6 @@ import net.minecraft.client.renderer.block.model.BlockDisplayContext;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
 *///?}
 
 public class ScanOverlayRenderer {
@@ -158,30 +157,10 @@ public class ScanOverlayRenderer {
     }
 
     protected static Entity resolveEntity(Entity entity) {
-        if (entity == null) return null;
-        //? if <26.1 {
-        if (entity instanceof EnderDragonPart dragonPart) {
-            return dragonPart.parentMob;
-        }
-        //?} else {
-        /*if (entity instanceof EnderDragonPart dragonPart) return dragonPart.parentMob;
-        *///?}
-        try {
-            //? if <26.1 {
-            java.lang.reflect.Method getParent = entity.getClass().getMethod("getParent");
-            Object parent = getParent.invoke(entity);
-            if (parent instanceof Entity parentEntity) {
-                return parentEntity;
-            }
-            //?} else {
-            /*return (Entity) entity.getClass().getMethod("getParent").invoke(entity);
-            *///?}
-        } catch (Exception ignored) {
-    //? if <26.1 {
-        }
-        return entity;
+        return entity == null ? null : EntityParts.root(entity);
     }
 
+    //? if <26.1 {
     protected static VertexConsumer createTintedConsumer(VertexConsumer delegate, MultiBufferSource provider, float r, float g, float b, float a) {
         if (isEtfLoaded()) {
             return EtfCompat.createTintedConsumer(delegate, provider, r, g, b, a);
@@ -214,11 +193,9 @@ public class ScanOverlayRenderer {
             return source.getBuffer(type);
         } finally {
             EtfCompat.popRenderLayerTextureModify();
-    //?} else {
-            /*return entity;
-    *///?}
         }
     }
+    //?}
 
     //? if <26.1 {
     private static void renderBlockOverlay(PoseStack poseStack, float partialTick, Vec3 camPos, MultiBufferSource.BufferSource bufferSource, BlockPos targetBlock, FieldGuideScanner scanner, Minecraft mc, float red, float green, float blue, float alpha) {

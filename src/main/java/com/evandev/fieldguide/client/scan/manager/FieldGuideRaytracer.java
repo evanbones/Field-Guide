@@ -11,6 +11,7 @@ import com.evandev.fieldguide.client.scan.util.ScanContextHelper;
 import com.evandev.fieldguide.compat.cobblemon.FieldGuideCobblemonCompat;
 import com.evandev.fieldguide.config.ServerConfig;
 import com.evandev.fieldguide.entry.EntryResolver;
+import com.evandev.fieldguide.util.EntityParts;
 import com.evandev.fieldguide.util.ScanRayTraceUtil;
 import com.evandev.fieldguide.variant.FieldGuideVariantManager;
 import net.minecraft.client.Minecraft;
@@ -32,14 +33,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
-
-//? if <26.1 {
-import net.minecraft.world.entity.boss.EnderDragonPart;
-//?}
-
-//? if >=26.1 {
-/*import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
-*///?}
 
 public class FieldGuideRaytracer {
     private static final FieldGuideRaytracer INSTANCE = new FieldGuideRaytracer();
@@ -85,7 +78,7 @@ public class FieldGuideRaytracer {
 
         if (entityHit != null && entityDist < blockDist) {
             Entity hitEntity = entityHit.getEntity();
-            if (hitEntity instanceof EnderDragonPart part) hitEntity = part.parentMob;
+            hitEntity = EntityParts.root(hitEntity);
 
             ResourceLocation originalId = BuiltInRegistries.ENTITY_TYPE.getKey(hitEntity.getType());
             Object actualTargetKey = resolveEntityTarget(hitEntity);

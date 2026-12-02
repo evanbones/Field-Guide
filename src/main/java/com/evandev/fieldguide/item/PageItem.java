@@ -59,12 +59,16 @@ public class PageItem extends Item {
                     List<String> variants = ModDataComponents.get(stack, ModDataComponents.VARIANTS);
                     if (variants != null) {
                         Map<String, String> variantNames = ModDataComponents.get(stack, ModDataComponents.CUSTOM_VARIANT_NAMES);
+                        Map<String, String> variantDescriptions = ModDataComponents.get(stack, ModDataComponents.CUSTOM_VARIANT_DESCRIPTIONS);
                         for (String variant : variants) {
                             progress.unlock(serverPlayer, entryId, variant, false);
 
                             // Restore custom variant names
                             if (variantNames != null && variantNames.containsKey(variant)) {
                                 progress.setCustomName(entryId + "#" + variant, variantNames.get(variant));
+                            }
+                            if (variantDescriptions != null && variantDescriptions.containsKey(variant)) {
+                                progress.setCustomDescription(entryId + "#" + variant, variantDescriptions.get(variant));
                             }
                         }
                     }

@@ -8,6 +8,7 @@ import com.evandev.fieldguide.entry.EntryResolver;
 import com.evandev.fieldguide.server.ServerFieldGuideManager;
 import com.evandev.fieldguide.server.progress.FieldGuideProgressManager;
 import com.evandev.fieldguide.server.progress.PlayerFieldGuideProgress;
+import com.evandev.fieldguide.util.EntityParts;
 import com.evandev.fieldguide.util.ScanRayTraceUtil;
 import com.evandev.fieldguide.variant.FieldGuideVariantManager;
 import io.github.mortuusars.exposure.world.camera.frame.EntityInFrame;
@@ -19,7 +20,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.boss.EnderDragonPart;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
@@ -69,7 +69,7 @@ public class ExposureCompat {
 
         if (entityHit != null) {
             Entity hitEntity = entityHit.getEntity();
-            if (hitEntity instanceof EnderDragonPart part) hitEntity = part.parentMob;
+            hitEntity = EntityParts.root(hitEntity);
 
             String variantId = null;
             if (hitEntity instanceof Mob mob) {

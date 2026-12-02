@@ -101,6 +101,11 @@ public class FieldGuideEntryScreen extends BookScreen {
     private AbstractWidget descriptionWidget;
     private List<GuideAttribute> activeAttributes = new ArrayList<>();
 
+    @Override
+    public Screen getExternalParent() {
+        return parent != null ? parent.getExternalParent() : null;
+    }
+
     public FieldGuideEntryScreen(FieldGuideCategoryScreen parent, Object entry) {
         super(getTitleForEntry(entry));
         this.parent = parent;
@@ -247,7 +252,8 @@ public class FieldGuideEntryScreen extends BookScreen {
         refreshExposureWidgets();
         setupFriendMoonWidget(unlocked);
 
-        if (unlocked && ServerConfig.get().canCopyEntry(ClientFieldGuideManager.getEntryId(entry))) {
+        Category entryCategory = ClientFieldGuideManager.getInstance().getCategoryForEntry(entry);
+        if (unlocked && ServerConfig.get().canCopyEntry(ClientFieldGuideManager.getEntryId(entry), entryCategory != null ? entryCategory.getId() : null)) {
             boolean hasPaper = this.minecraft != null && this.minecraft.player != null && (this.minecraft.player.isCreative() || this.minecraft.player.getInventory().contains(Items.PAPER.getDefaultInstance()));
             boolean canCopy = hasPaper || (this.minecraft != null && this.minecraft.player != null && this.minecraft.player.isCreative());
 

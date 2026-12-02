@@ -34,6 +34,7 @@ public class ModDataComponents {
     public static final Supplier<DataComponentType<String>> AUTHOR = register("author", builder -> builder.persistent(ExtraCodecs.PLAYER_NAME).networkSynchronized(ByteBufCodecs.STRING_UTF8));
     public static final Supplier<DataComponentType<List<String>>> VARIANTS = register("variants", builder -> builder.persistent(Codec.STRING.listOf()).networkSynchronized(ByteBufCodecs.collection(ArrayList::new, ByteBufCodecs.STRING_UTF8)));
     public static final Supplier<DataComponentType<Map<String, String>>> CUSTOM_VARIANT_NAMES = register("custom_variant_names", builder -> builder.persistent(Codec.unboundedMap(Codec.STRING, Codec.STRING)).networkSynchronized(ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.STRING_UTF8)));
+    public static final Supplier<DataComponentType<Map<String, String>>> CUSTOM_VARIANT_DESCRIPTIONS = register("custom_variant_descriptions", builder -> builder.persistent(Codec.unboundedMap(Codec.STRING, Codec.STRING)).networkSynchronized(ByteBufCodecs.map(HashMap::new, ByteBufCodecs.STRING_UTF8, ByteBufCodecs.STRING_UTF8)));
     public static final Supplier<DataComponentType<String>> CUSTOM_NAME = register("custom_name", builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
     public static final Supplier<DataComponentType<String>> CUSTOM_DESCRIPTION = register("custom_description", builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
     public static final Supplier<DataComponentType<String>> PHOTOGRAPH = register("photograph", builder -> builder.persistent(Codec.STRING).networkSynchronized(ByteBufCodecs.STRING_UTF8));
@@ -48,6 +49,7 @@ public class ModDataComponents {
     public static final Key<String> AUTHOR = new Key<>("author", Codec.STRING);
     public static final Key<List<String>> VARIANTS = new Key<>("variants", Codec.STRING.listOf());
     public static final Key<Map<String, String>> CUSTOM_VARIANT_NAMES = new Key<>("custom_variant_names", Codec.unboundedMap(Codec.STRING, Codec.STRING));
+    public static final Key<Map<String, String>> CUSTOM_VARIANT_DESCRIPTIONS = new Key<>("custom_variant_descriptions", Codec.unboundedMap(Codec.STRING, Codec.STRING));
     public static final Key<String> CUSTOM_NAME = new Key<>("custom_name", Codec.STRING);
     public static final Key<String> CUSTOM_DESCRIPTION = new Key<>("custom_description", Codec.STRING);
     public static final Key<String> PHOTOGRAPH = new Key<>("photograph", Codec.STRING);

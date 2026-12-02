@@ -6,6 +6,7 @@ import com.evandev.fieldguide.platform.Services;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import net.minecraft.resources.ResourceLocation;
+import org.jetbrains.annotations.Nullable;
 
 import java.io.File;
 import java.io.FileReader;
@@ -37,6 +38,7 @@ public class ServerConfig {
     public boolean requireItemToOpen = false;
     public boolean enableCopyingPages = true;
     public List<String> uncopyableEntries = new ArrayList<>();
+    public List<String> uncopyableCategories = new ArrayList<>();
     public boolean disableObtainUnlocks = false;
 
     public boolean hideTabsUntilUnlocked = false;
@@ -119,6 +121,7 @@ public class ServerConfig {
                 if (INSTANCE.entryScanCommands == null) INSTANCE.entryScanCommands = new HashMap<>();
                 if (INSTANCE.globalScanCommands == null) INSTANCE.globalScanCommands = new ArrayList<>();
                 if (INSTANCE.uncopyableEntries == null) INSTANCE.uncopyableEntries = new ArrayList<>();
+                if (INSTANCE.uncopyableCategories == null) INSTANCE.uncopyableCategories = new ArrayList<>();
                 if (INSTANCE.categoryXpAmounts == null) INSTANCE.categoryXpAmounts = defaultCategoryXpAmounts();
             } catch (Exception e) {
                 Constants.LOG.error("Failed to load fieldguide-server.json", e);
@@ -138,8 +141,12 @@ public class ServerConfig {
         }
     }
 
-    public boolean canCopyEntry(ResourceLocation entryId) {
+    public boolean canCopyEntry(ResourceLocation entryId, @Nullable ResourceLocation categoryId) {
         if (!enableCopyingPages) return false;
+        if (categoryId != null && uncopyableCategories != null) {
+            String category = categoryId.toString();
+            if (uncopyableCategories.stream().map(String::trim).anyMatch(category::equals)) return false;
+        }
         if (entryId == null || uncopyableEntries == null || uncopyableEntries.isEmpty()) return true;
         String id = entryId.toString();
         ResourceLocation rawId = EntryResolver.getRawId(entryId);

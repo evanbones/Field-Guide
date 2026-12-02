@@ -38,8 +38,8 @@ public final class FieldGuideCobblemonCompat {
 
     public static boolean isCobblemonId(ResourceLocation id) {
         if (id == null || !isLoaded()) return false;
-        return (Constants.MOD_ID.equals(id.getNamespace()) && id.getPath().startsWith("cobblemon/"))
-                || MOD_ID.equals(id.getNamespace());
+        if (Constants.MOD_ID.equals(id.getNamespace()) && id.getPath().startsWith("cobblemon/")) return true;
+        return MOD_ID.equals(id.getNamespace()) && !BuiltInRegistries.BLOCK.containsKey(id) && !BuiltInRegistries.ITEM.containsKey(id);
     }
 
     public static boolean isCobblemonEntry(Object entry) {

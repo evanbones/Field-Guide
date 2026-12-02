@@ -74,7 +74,8 @@ public class DefaultAttributeProvider implements AttributeProvider {
             attributes.add(GuideAttribute.of(icon, 0, 0, 9, 9, 9, 9, null, typeComponent));
 
             // Health
-            String health = String.valueOf((int) living.getMaxHealth() / 2);
+            int halfHearts = Math.max(1, Math.round(living.getMaxHealth()));
+            String health = halfHearts % 2 == 0 ? String.valueOf(halfHearts / 2) : (halfHearts / 2) + ".5";
             attributes.add(GuideAttribute.of(Constants.HEALTH_ICON, 0, 0, 9, 9, 9, 9, health, Component.translatable("fieldguide.attribute.health")));
 
             // Armor

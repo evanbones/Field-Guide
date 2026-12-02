@@ -1,0 +1,114 @@
+{
+  "values": [
+    {
+      "id": "cobblemon:red_apricorn_sapling",
+      "display": "cobblemon:red_apricorn_sapling",
+      "components": [
+        "cobblemon:red_apricorn_sapling",
+        "cobblemon:yellow_apricorn_sapling",
+        "cobblemon:green_apricorn_sapling",
+        "cobblemon:blue_apricorn_sapling",
+        "cobblemon:pink_apricorn_sapling",
+        "cobblemon:black_apricorn_sapling",
+        "cobblemon:white_apricorn_sapling",
+        "cobblemon:red_apricorn",
+        "cobblemon:yellow_apricorn",
+        "cobblemon:green_apricorn",
+        "cobblemon:blue_apricorn",
+        "cobblemon:pink_apricorn",
+        "cobblemon:black_apricorn",
+        "cobblemon:white_apricorn",
+        "cobblemon:apricorn_log",
+        "cobblemon:apricorn_leaves"
+      ],
+      "visual_variants": [
+        {
+          "variant_id": "red_apricorn",
+          "display_name": "Red",
+          "structure_nbt": "cobblemon:red_apricorn_tree",
+          "components": [
+            "cobblemon:red_apricorn_sapling",
+            "cobblemon:red_apricorn",
+            "cobblemon:apricorn_log",
+            "cobblemon:apricorn_leaves"
+          ]
+        },
+        {
+          "variant_id": "yellow_apricorn",
+          "display_name": "Yellow",
+          "structure_nbt": "cobblemon:yellow_apricorn_tree",
+          "components": [
+            "cobblemon:yellow_apricorn_sapling",
+            "cobblemon:yellow_apricorn",
+            "cobblemon:apricorn_log",
+            "cobblemon:apricorn_leaves"
+          ]
+        },
+        {
+          "variant_id": "green_apricorn",
+          "display_name": "Green",
+          "structure_nbt": "cobblemon:green_apricorn_tree",
+          "components": [
+            "cobblemon:green_apricorn_sapling",
+            "cobblemon:green_apricorn",
+            "cobblemon:apricorn_log",
+            "cobblemon:apricorn_leaves"
+          ]
+        },
+        {
+          "variant_id": "blue_apricorn",
+          "display_name": "Blue",
+          "structure_nbt": "cobblemon:blue_apricorn_tree",
+          "components": [
+            "cobblemon:blue_apricorn_sapling",
+            "cobblemon:blue_apricorn",
+            "cobblemon:apricorn_log",
+            "cobblemon:apricorn_leaves"
+          ]
+        },
+        {
+          "variant_id": "pink_apricorn",
+          "display_name": "Pink",
+          "structure_nbt": "cobblemon:pink_apricorn_tree",
+          "components": [
+            "cobblemon:pink_apricorn_sapling",
+            "cobblemon:pink_apricorn",
+            "cobblemon:apricorn_log",
+            "cobblemon:apricorn_leaves"
+          ]
+        },
+        {
+          "variant_id": "black_apricorn",
+          "display_name": "Black",
+          "structure_nbt": "cobblemon:black_apricorn_tree",
+          "components": [
+            "cobblemon:black_apricorn_sapling",
+            "cobblemon:black_apricorn",
+            "cobblemon:apricorn_log",
+            "cobblemon:apricorn_leaves"
+          ]
+        },
+        {
+          "variant_id": "white_apricorn",
+          "display_name": "White",
+          "structure_nbt": "cobblemon:white_apricorn_tree",
+          "components": [
+            "cobblemon:white_apricorn_sapling",
+            "cobblemon:white_apricorn",
+            "cobblemon:apricorn_log",
+            "cobblemon:apricorn_leaves"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cobblemon:saccharine_sapling",
+      "structure_nbt": "cobblemon:saccharine_tree",
+      "components": [
+        "cobblemon:saccharine_log",
+        "cobblemon:saccharine_log_slathered",
+        "cobblemon:saccharine_leaves"
+      ]
+    }
+  ]
+}

@@ -28,6 +28,14 @@ public class ClientTextManager {
         return INSTANCE;
     }
 
+    private static boolean hasKey(String key) {
+        //? if <26.2 {
+        return I18n.exists(key);
+        //?} else {
+        /*return Language.getInstance().has(key);
+        *///?}
+    }
+
     public String getLockedHint(Object entry) {
         return getLockedHint(entry, null);
     }
@@ -115,15 +123,6 @@ public class ClientTextManager {
         String custom = ProgressManager.getInstance().getCustomDescription(entry, variantId);
         if (custom != null) return custom;
 
-        if (FieldGuideCobblemonCompat.isCobblemonId(id)) {
-            String descKey = FieldGuideCobblemonCompat.getSpeciesDescriptionKey(id);
-            //? if <26.2 {
-            if (I18n.exists(descKey)) return I18n.get(descKey);
-            //?} else {
-            /*if (Language.getInstance().has(descKey)) return I18n.get(descKey);
-            *///?}
-        }
-
         String entryType = prefixedId.getNamespace();
         String path = prefixedId.getPath().replace('/', '.');
 
@@ -163,6 +162,13 @@ public class ClientTextManager {
         //?} else {
         /*if (Language.getInstance().has(oldOverrideKey)) return I18n.get(oldOverrideKey);
         *///?}
+
+        if (FieldGuideCobblemonCompat.isCobblemonId(id)) {
+            String speciesKey = "fieldguide.cobblemon." + FieldGuideCobblemonCompat.getSpeciesName(id) + ".description";
+            if (hasKey(speciesKey)) return I18n.get(speciesKey);
+            String descKey = FieldGuideCobblemonCompat.getSpeciesDescriptionKey(id);
+            if (hasKey(descKey)) return I18n.get(descKey);
+        }
 
         Object coreEntry = EntryResolver.resolveCoreEntry(entry);
 
@@ -226,17 +232,6 @@ public class ClientTextManager {
         ResourceLocation prefixedId = EntryResolver.getEntryId(entry, true);
 
         if (id != null && prefixedId != null) {
-            if (FieldGuideCobblemonCompat.isCobblemonId(id)) {
-                String nameKey = FieldGuideCobblemonCompat.getSpeciesTranslationKey(id);
-                //? if <26.2 {
-                if (I18n.exists(nameKey)) {
-                //?} else {
-                /*if (Language.getInstance().has(nameKey)) {
-                *///?}
-                    return Component.translatable(nameKey);
-                }
-            }
-
             String entryType = prefixedId.getNamespace();
             String path = prefixedId.getPath().replace('/', '.');
 
@@ -274,6 +269,13 @@ public class ClientTextManager {
             //?} else {
             /*if (Language.getInstance().has(oldOverrideKey)) return Component.translatable(oldOverrideKey);
             *///?}
+
+            if (FieldGuideCobblemonCompat.isCobblemonId(id)) {
+                String speciesKey = "fieldguide.name.cobblemon." + FieldGuideCobblemonCompat.getSpeciesName(id);
+                if (hasKey(speciesKey)) return Component.translatable(speciesKey);
+                String nameKey = FieldGuideCobblemonCompat.getSpeciesTranslationKey(id);
+                if (hasKey(nameKey)) return Component.translatable(nameKey);
+            }
         }
 
         Object coreEntry = EntryResolver.resolveCoreEntry(entry);

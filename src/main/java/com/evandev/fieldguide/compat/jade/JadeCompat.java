@@ -7,6 +7,7 @@ import com.evandev.fieldguide.client.manager.ClientCategoryManager;
 import com.evandev.fieldguide.client.progress.ProgressManager;
 import com.evandev.fieldguide.client.scan.manager.FieldGuideRaytracer;
 import com.evandev.fieldguide.config.ServerConfig;
+import com.evandev.fieldguide.util.EntityParts;
 import com.evandev.fieldguide.variant.FieldGuideVariantManager;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -30,11 +31,6 @@ import snownee.jade.api.ui.IBoxElement;
 /*import snownee.jade.api.ui.BoxElement;
 *///?}
 
-//? if <26.1 {
-import net.minecraft.world.entity.boss.EnderDragonPart;
-//?} else {
-/*import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
-*///?}
 
 class JadeCompat {
 
@@ -89,7 +85,7 @@ class JadeCompat {
         }
         if (accessor instanceof EntityAccessor entityAccessor) {
             Entity entity = entityAccessor.getEntity();
-            if (entity instanceof EnderDragonPart part) entity = part.parentMob;
+            entity = EntityParts.root(entity);
             if (entity instanceof ItemEntity) return false;
 
             if (entity instanceof Mob mob) {

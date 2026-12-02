@@ -58,7 +58,7 @@ public abstract class BookScreen extends Screen {
 
     @Override
     protected void init() {
-        lastOpenedScreen = this;
+        if (getExternalParent() == null) lastOpenedScreen = this;
         this.bounds = new Bounds((this.width - BG_WIDTH) / 2, (this.height - BG_HEIGHT) / 2, BG_WIDTH, BG_HEIGHT);
         this.leftPageBounds = new Bounds(this.bounds.left() + 16, this.bounds.top() + 19, PAGE_WIDTH, PAGE_HEIGHT);
         this.rightPageBounds = new Bounds(this.leftPageBounds.right() + 1, leftPageBounds.top(), PAGE_WIDTH, PAGE_HEIGHT);
@@ -204,7 +204,16 @@ public abstract class BookScreen extends Screen {
     @Override
     public void onClose() {
         Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PUT, 1.0F, 1.0F));
-        super.onClose();
+        Screen external = getExternalParent();
+        if (external != null) {
+            Minecraft.getInstance().setScreen(external);
+        } else {
+            super.onClose();
+        }
+    }
+
+    public Screen getExternalParent() {
+        return null;
     }
 
     @Override

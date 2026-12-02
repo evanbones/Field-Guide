@@ -6,6 +6,7 @@ import com.evandev.fieldguide.ModDataComponents;
 import com.evandev.fieldguide.compat.cobblemon.FieldGuideCobblemonCompat;
 import com.evandev.fieldguide.entry.EntryResolutionHelper;
 import com.evandev.fieldguide.item.ModItems;
+import com.evandev.fieldguide.server.ServerFieldGuideManager;
 import com.evandev.fieldguide.server.progress.FieldGuideProgressManager;
 import com.evandev.fieldguide.server.progress.PlayerFieldGuideProgress;
 import net.minecraft.network.FriendlyByteBuf;
@@ -56,7 +57,8 @@ public record CopyPagePacket(ResourceLocation entryId) implements CustomPacketPa
         PlayerFieldGuideProgress progress = FieldGuideProgressManager.getInstance().getProgress(player);
         if (progress == null) return;
 
-        if (!ServerConfig.getLocal().canCopyEntry(entryId)) return;
+        ResourceLocation categoryId = ServerFieldGuideManager.getInstance().getCategoryForEntryId(entryId);
+        if (!ServerConfig.getLocal().canCopyEntry(entryId, categoryId)) return;
 
         String idStr = entryId.toString();
         if (!progress.isUnlocked(idStr)) return;
@@ -96,15 +98,23 @@ public record CopyPagePacket(ResourceLocation entryId) implements CustomPacketPa
             ModDataComponents.set(page, ModDataComponents.VARIANTS, variants);
 
             Map<String, String> variantNames = new HashMap<>();
+            Map<String, String> variantDescriptions = new HashMap<>();
             for (String v : variants) {
                 String vName = progress.getCustomName(idStr + "#" + v);
                 if (vName != null) {
                     variantNames.put(v, vName);
                 }
+                String vDesc = progress.getCustomDescription(idStr + "#" + v);
+                if (vDesc != null) {
+                    variantDescriptions.put(v, vDesc);
+                }
             }
 
             if (!variantNames.isEmpty()) {
                 ModDataComponents.set(page, ModDataComponents.CUSTOM_VARIANT_NAMES, variantNames);
+            }
+            if (!variantDescriptions.isEmpty()) {
+                ModDataComponents.set(page, ModDataComponents.CUSTOM_VARIANT_DESCRIPTIONS, variantDescriptions);
             }
         }
 

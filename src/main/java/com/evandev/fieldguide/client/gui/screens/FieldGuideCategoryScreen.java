@@ -96,6 +96,11 @@ public class FieldGuideCategoryScreen extends BookScreen {
         this.currentPage = initialPage;
     }
 
+    @Override
+    public Screen getExternalParent() {
+        return parent instanceof BookScreen book ? book.getExternalParent() : parent;
+    }
+
     public FieldGuideCategoryScreen(String searchQuery, Screen parent) {
         this();
         this.searchQuery = searchQuery;
