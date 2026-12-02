@@ -14,6 +14,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 
+import java.util.List;
+
 //? if >=26.1 {
 /*import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
@@ -57,7 +59,7 @@ public class TabButton extends ImageButton {
 
         if (this.isHovered()) {
             //? if <26.1 {
-            parent.setTooltipForNextRenderPass(tooltipText);
+            parent.setTooltipForNextRenderPass(List.of(tooltipText.getVisualOrderText()));
             //?} else {
             /*guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, tooltipText, mouseX, mouseY);
             *///?}
