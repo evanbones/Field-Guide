@@ -7,7 +7,6 @@ import com.evandev.fieldguide.client.gui.screens.BookScreen;
 import com.evandev.fieldguide.client.gui.util.GuiCompat;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.ImageButton;
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.sounds.SoundManager;
@@ -16,7 +15,8 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 
 //? if >=26.1 {
-/*import net.minecraft.client.renderer.RenderPipelines;
+/*import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderPipelines;
 *///?}
 
 public class TabButton extends ImageButton {
@@ -26,17 +26,16 @@ public class TabButton extends ImageButton {
     );
     private final Category category;
     private final BookScreen parent;
+    private final Component tooltipText;
 
     public TabButton(int x, int y, int width, int height, Category category, BookScreen parent) {
         super(x, y, width, height, SPRITES, (btn) -> parent.onTabClick(category));
         this.category = category;
         this.parent = parent;
 
-        Component tooltipText = category.getId().getPath().equals("intro")
+        this.tooltipText = category.getId().getPath().equals("intro")
                 ? Component.literal(ClientFieldGuideManager.getInstance().getJournalTitle())
                 : Component.translatable(category.getTranslationKey());
-
-        this.setTooltip(Tooltip.create(tooltipText));
     }
 
     @Override
@@ -55,6 +54,14 @@ public class TabButton extends ImageButton {
         if (isSelected) iconX = iconX + 1;
 
         GuiCompat.blit(guiGraphics, category.getIcon(), iconX, iconY, 0, 0, 16, 16, 16, 16);
+
+        if (this.isHovered()) {
+            //? if <26.1 {
+            parent.setTooltipForNextRenderPass(tooltipText);
+            //?} else {
+            /*guiGraphics.setTooltipForNextFrame(Minecraft.getInstance().font, tooltipText, mouseX, mouseY);
+            *///?}
+        }
     }
 
     @Override
