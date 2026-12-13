@@ -20,13 +20,35 @@ public class EntryResolver {
         for (List<Object> entries : resolvedEntries.values()) {
             for (Object entry : entries) {
                 ResourceLocation id = getEntryId(entry, true);
-                if (entryId.equals(id) || (canonicalId != null && canonicalId.equals(id)) || (rawId != null && rawId.equals(getRawId(id)))) return true;
+                if (entryId.equals(id) || (canonicalId != null && canonicalId.equals(id)) || sameRaw(entryId, rawId, id)) return true;
                 if (entry instanceof GuideEntry ge) {
-                    if (entryId.equals(ge.id()) || (canonicalId != null && canonicalId.equals(ge.id())) || (rawId != null && rawId.equals(getRawId(ge.id())))) return true;
+                    if (entryId.equals(ge.id()) || (canonicalId != null && canonicalId.equals(ge.id())) || sameRaw(entryId, rawId, ge.id())) return true;
                 }
             }
         }
         return false;
+    }
+
+    private static boolean sameRaw(ResourceLocation source, @Nullable ResourceLocation sourceRaw, @Nullable ResourceLocation other) {
+        return sourceRaw != null && other != null && compatibleKinds(source, other) && sourceRaw.equals(getRawId(other));
+    }
+
+    @Nullable
+    private static String kindOf(ResourceLocation id) {
+        String ns = id.getNamespace();
+        if (ns.equals("entity") || ns.equals("item") || ns.equals("block")) return ns;
+        String path = id.getPath();
+        if (path.startsWith("entity/")) return "entity";
+        if (path.startsWith("item/")) return "item";
+        if (path.startsWith("block/")) return "block";
+        return null;
+    }
+
+    private static boolean compatibleKinds(ResourceLocation a, ResourceLocation b) {
+        String kindA = kindOf(a);
+        String kindB = kindOf(b);
+        if (kindA == null || kindB == null || kindA.equals(kindB)) return true;
+        return !kindA.equals("entity") && !kindB.equals("entity");
     }
 
     public static ResourceLocation getCategoryForEntryId(Map<ResourceLocation, List<Object>> resolvedEntries, ResourceLocation entryId, @Nullable ResourceLocation canonicalId) {
@@ -35,9 +57,9 @@ public class EntryResolver {
         for (Map.Entry<ResourceLocation, List<Object>> cat : resolvedEntries.entrySet()) {
             for (Object entry : cat.getValue()) {
                 ResourceLocation id = getEntryId(entry, true);
-                if (entryId.equals(id) || (canonicalId != null && canonicalId.equals(id)) || (rawId != null && rawId.equals(getRawId(id)))) return cat.getKey();
+                if (entryId.equals(id) || (canonicalId != null && canonicalId.equals(id)) || sameRaw(entryId, rawId, id)) return cat.getKey();
                 if (entry instanceof GuideEntry ge) {
-                    if (entryId.equals(ge.id()) || (canonicalId != null && canonicalId.equals(ge.id())) || (rawId != null && rawId.equals(getRawId(ge.id())))) return cat.getKey();
+                    if (entryId.equals(ge.id()) || (canonicalId != null && canonicalId.equals(ge.id())) || sameRaw(entryId, rawId, ge.id())) return cat.getKey();
                 }
             }
         }
@@ -109,9 +131,11 @@ public class EntryResolver {
             else if (isBlock) candidates.add(blockPrefix);
             else if (isItem) candidates.add(itemPrefix);
 
-            candidates.add(entityPrefix);
-            candidates.add(blockPrefix);
-            candidates.add(itemPrefix);
+            if (!isItem && !isBlock) candidates.add(entityPrefix);
+            if (!isEntity) {
+                candidates.add(blockPrefix);
+                candidates.add(itemPrefix);
+            }
 
             for (ResourceLocation candidate : candidates) {
                 for (List<Object> entries : resolvedEntries.values()) {
@@ -126,10 +150,10 @@ public class EntryResolver {
             for (List<Object> entries : resolvedEntries.values()) {
                 for (Object entry : entries) {
                     ResourceLocation entryId = getEntryId(entry, true);
-                    if (rawId.equals(getRawId(entryId))) return entryId;
+                    if (sameRaw(id, rawId, entryId)) return entryId;
                     if (entry instanceof GuideEntry ge) {
-                        if (rawId.equals(getRawId(ge.displayId()))) return ge.id();
-                        if (rawId.equals(getRawId(ge.id()))) return ge.id();
+                        if (sameRaw(id, rawId, ge.displayId())) return ge.id();
+                        if (sameRaw(id, rawId, ge.id())) return ge.id();
                     }
                 }
             }
