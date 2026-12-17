@@ -1,5 +1,6 @@
 package com.evandev.fieldguide.client.gui.util;
 
+import com.evandev.fieldguide.entry.EntryResolver;
 import com.evandev.fieldguide.Constants;
 import com.evandev.fieldguide.api.AutoPopulateRegistry;
 import com.evandev.fieldguide.api.EntryVariantData;
@@ -209,7 +210,7 @@ public class EntryRenderHelper {
             provider = FieldGuideVariantManager.getProvider(mob);
             if (provider != null) {
                 if (syncWithProgress) {
-                    ResourceLocation entryId = ClientFieldGuideManager.getEntryId(mob.getType());
+                    ResourceLocation entryId = EntryResolver.getEntryId(mob.getType());
                     String selected = ProgressManager.getInstance().getSelectedVariant(entryId);
                     if (selected != null) {
                         for (VariantDef def : provider.getVariants(mob)) {

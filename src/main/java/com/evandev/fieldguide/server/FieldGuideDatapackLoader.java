@@ -243,7 +243,7 @@ public final class FieldGuideDatapackLoader {
                                 for (JsonElement vEl : GsonHelper.getAsJsonArray(obj, "visual_variants")) {
                                     JsonObject vObj = vEl.getAsJsonObject();
                                     String variantId = GsonHelper.getAsString(vObj, "variant_id");
-                                    Component displayName = vObj.has("display_name") ? Component.literal(GsonHelper.getAsString(vObj, "display_name")) : Component.literal(variantId);
+                                    Component displayName = vObj.has("display_name") ? Component.literal(GsonHelper.getAsString(vObj, "display_name")) : null;
 
                                     EntryVariantData.DisplayType displayType;
                                     ResourceLocation variantDisplayId = null;

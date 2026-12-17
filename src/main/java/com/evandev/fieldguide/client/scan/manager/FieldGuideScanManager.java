@@ -244,7 +244,7 @@ public class FieldGuideScanManager {
             if (targetKey == null) targetKey = baseTarget;
         }
 
-        ResourceLocation entryId = ClientFieldGuideManager.getEntryId(targetKey);
+        ResourceLocation entryId = EntryResolver.getEntryId(targetKey);
 
         if (entryId != null && !ProgressManager.getInstance().canScanToUnlock(entryId)) {
             state.setOutOfRangeTarget(null);
@@ -292,7 +292,7 @@ public class FieldGuideScanManager {
 
     public void completeScan(Minecraft minecraft, Object targetKey, Object foundTarget) {
         FieldGuideScanState state = FieldGuideScanState.getInstance();
-        ResourceLocation targetId = ClientFieldGuideManager.getEntryId(targetKey);
+        ResourceLocation targetId = EntryResolver.getEntryId(targetKey);
         if (targetId != null) {
             ResourceLocation redirectId = ClientFieldGuideManager.getInstance().getRedirect(targetId);
             if (redirectId != null) {
@@ -308,7 +308,7 @@ public class FieldGuideScanManager {
             Objects.requireNonNull(minecraft.player).playSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.25F, 1.0F);
         }
 
-        ResourceLocation entryId = ClientFieldGuideManager.getEntryId(targetKey);
+        ResourceLocation entryId = EntryResolver.getEntryId(targetKey);
         if (entryId != null) {
             ResourceLocation scannedTargetId;
             String variantId = "";
@@ -321,12 +321,12 @@ public class FieldGuideScanManager {
             if (foundTarget instanceof Entity entity) {
                 if (entity instanceof ItemEntity itemEntity) {
                     var item = itemEntity.getItem().getItem();
-                    scannedTargetId = ClientFieldGuideManager.getEntryId(item);
+                    scannedTargetId = EntryResolver.getEntryId(item);
                     if (compositeVariants) {
                         variantId = resolveVisualVariantId((GuideEntry) targetKey, BuiltInRegistries.ITEM.getKey(item), minecraft.level, targetBlockPos);
                     }
                 } else {
-                    scannedTargetId = ClientFieldGuideManager.getEntryId(entity.getType());
+                    scannedTargetId = EntryResolver.getEntryId(entity.getType());
                     if (compositeVariants) {
                         variantId = resolveVisualVariantId((GuideEntry) targetKey, BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()), minecraft.level, targetBlockPos);
                     } else if (entity instanceof Mob mob) {
@@ -337,12 +337,12 @@ public class FieldGuideScanManager {
                     }
                 }
             } else if (foundTarget instanceof Block block) {
-                scannedTargetId = ClientFieldGuideManager.getEntryId(block);
+                scannedTargetId = EntryResolver.getEntryId(block);
                 if (compositeVariants) {
                     variantId = resolveVisualVariantId((GuideEntry) targetKey, BuiltInRegistries.BLOCK.getKey(block), minecraft.level, targetBlockPos);
                 }
             } else {
-                scannedTargetId = ClientFieldGuideManager.getEntryId(foundTarget);
+                scannedTargetId = EntryResolver.getEntryId(foundTarget);
             }
 
             Services.NETWORK.sendToServer(new ScanUnlockPacket(entryId, variantId, scannedTargetId, targetBlockPos, targetEntityId));

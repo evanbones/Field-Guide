@@ -1,5 +1,6 @@
 package com.evandev.fieldguide.client.gui.widget;
 
+import com.evandev.fieldguide.entry.EntryResolver;
 import com.evandev.fieldguide.Constants;
 import com.evandev.fieldguide.api.EntryVariantData;
 import com.evandev.fieldguide.api.GuideEntry;
@@ -114,7 +115,7 @@ public class VariantOverviewWidget extends AbstractWidget {
 
         for (VariantDef variant : variants) {
             if (FieldGuideCobblemonCompat.isPokemon(originalRenderedEntity)) {
-                ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+                ResourceLocation id = EntryResolver.getEntryId(entry);
                 if (id != null) {
                     variantEntityCache.put(variant.id(), ClientFieldGuideCobblemonCompat.getDummyVariant(id, variant.id(), Minecraft.getInstance().level));
                 }
@@ -261,7 +262,7 @@ public class VariantOverviewWidget extends AbstractWidget {
 
             if (hovered) {
                 if (isUnlocked) {
-                    String customVariantName = ProgressManager.getInstance().getCustomName(ClientFieldGuideManager.getEntryId(entry).toString() + "#" + variant.id());
+                    String customVariantName = ProgressManager.getInstance().getCustomName(EntryResolver.getEntryId(entry).toString() + "#" + variant.id());
 
                     if (variant.value() instanceof EntryVariantData vd && vd.displayName() != null) {
                         tooltipText = customVariantName != null ? Component.literal(customVariantName) : vd.displayName();

@@ -1,5 +1,6 @@
 package com.evandev.fieldguide.client.search;
 
+import com.evandev.fieldguide.client.manager.ClientTextManager;
 import com.evandev.fieldguide.Constants;
 import com.evandev.fieldguide.api.seasons.Season;
 import com.evandev.fieldguide.api.seasons.SeasonsAPI;
@@ -232,7 +233,7 @@ public class SearchManager {
         if (modQuery.isEmpty()) return results;
 
         for (Object entry : entries) {
-            ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+            ResourceLocation id = EntryResolver.getEntryId(entry);
             if (id != null) {
                 ResourceLocation rawId = EntryResolver.getRawId(id);
 
@@ -246,10 +247,10 @@ public class SearchManager {
     private static List<Object> matchByNameOrId(String query, List<Object> entries, boolean exactMatch) {
         List<Object> results = new ArrayList<>();
         for (Object entry : entries) {
-            ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+            ResourceLocation id = EntryResolver.getEntryId(entry);
             if (id == null) continue;
 
-            String name = ClientFieldGuideManager.getDefaultName(entry).toLowerCase(Locale.ROOT);
+            String name = ClientTextManager.getInstance().getDefaultName(entry).toLowerCase(Locale.ROOT);
             ResourceLocation rawId = EntryResolver.getRawId(id);
             String rawIdStr = rawId != null ? rawId.toString().toLowerCase(Locale.ROOT) : "";
             String rawPath = rawId != null ? rawId.getPath().toLowerCase(Locale.ROOT) : "";

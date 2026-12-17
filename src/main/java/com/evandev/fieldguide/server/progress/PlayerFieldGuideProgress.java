@@ -76,6 +76,29 @@ public class PlayerFieldGuideProgress {
         for (ResourceLocation entryId : ServerFieldGuideManager.getInstance().getEntriesTriggeredBy(triggeredId)) {
             tryUnlockDirect(player, entryId, null, trigger);
         }
+        if (trigger != EntryUnlockData.UnlockTrigger.SCAN) {
+            tryUnlockVisualVariants(player, triggeredId, trigger);
+        }
+    }
+
+    private void tryUnlockVisualVariants(ServerPlayer player, ResourceLocation triggeredId, EntryUnlockData.UnlockTrigger trigger) {
+        if (trigger == EntryUnlockData.UnlockTrigger.OBTAIN && ServerConfig.getLocal().disableObtainUnlocks) return;
+        ServerFieldGuideManager manager = ServerFieldGuideManager.getInstance();
+        ResourceLocation rawId = EntryResolver.getRawId(triggeredId);
+        if (rawId == null) return;
+        Map<ResourceLocation, String> variants = manager.getVisualVariantsFor(rawId);
+        if (variants.isEmpty()) return;
+
+        boolean targetAllows = manager.getUnlockData(triggeredId).triggers().contains(trigger);
+        for (Map.Entry<ResourceLocation, String> match : variants.entrySet()) {
+            ResourceLocation entryId = match.getKey();
+            if (!isUnlocked(entryId)) {
+                if (!canUnlock(entryId)) continue;
+                List<EntryUnlockData.UnlockTrigger> entryTriggers = manager.getUnlockData(entryId).triggers();
+                if (entryTriggers.isEmpty() ? !targetAllows : !entryTriggers.contains(trigger)) continue;
+            }
+            unlock(player, entryId, match.getValue(), true);
+        }
     }
 
     private void tryUnlockDirect(ServerPlayer player, ResourceLocation entryId, String variantId, EntryUnlockData.UnlockTrigger trigger) {

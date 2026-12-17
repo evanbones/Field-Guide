@@ -88,7 +88,7 @@ public class FieldGuideRaytracer {
             if (!(hitEntity instanceof ItemEntity)) {
                 List<Object> entries = ClientFieldGuideManager.getInstance().getEntriesForTarget(actualTargetKey);
                 for (Object e : entries) {
-                    ResourceLocation entryId = ClientFieldGuideManager.getEntryId(e);
+                    ResourceLocation entryId = EntryResolver.getEntryId(e);
                     if (entryId != null && entryId.equals(originalId)) {
                         String key = AutoPopulateRegistry.getEntryKey(e);
                         if (key.startsWith("entity/")) {
@@ -276,7 +276,7 @@ public class FieldGuideRaytracer {
             for (Object entry : possibleEntries) {
                 if (entry.equals(actualTargetKey)) return entry;
 
-                ResourceLocation entryId = ClientFieldGuideManager.getEntryId(entry);
+                ResourceLocation entryId = EntryResolver.getEntryId(entry);
                 if (Objects.equals(entryId, actualTargetKey)) return entry;
 
                 if (entry instanceof GuideEntry composite && composite.displayId() != null && composite.displayId().equals(targetId)) {

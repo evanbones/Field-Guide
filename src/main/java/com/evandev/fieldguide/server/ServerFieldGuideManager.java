@@ -46,6 +46,7 @@ public class ServerFieldGuideManager extends SimplePreparableReloadListener<Serv
     private final Map<ResourceLocation, Set<ResourceLocation>> triggerOnMap = new HashMap<>();
     private final Map<ResourceLocation, Optional<ResourceLocation>> canonicalIdCache = new ConcurrentHashMap<>();
     private final Map<ResourceLocation, Boolean> hasEntryCache = new ConcurrentHashMap<>();
+    private final Map<ResourceLocation, Map<ResourceLocation, String>> visualVariantCache = new ConcurrentHashMap<>();
 
     private Map<ResourceLocation, Category> categories = new LinkedHashMap<>();
     private Map<ResourceLocation, GuideEntry> allEntries = new HashMap<>();
@@ -194,6 +195,28 @@ public class ServerFieldGuideManager extends SimplePreparableReloadListener<Serv
                 /*.map(item -> RegistryCompat.isFood(item) || BuiltInRegistries.ITEM.getOrThrow(BuiltInRegistries.ITEM.getResourceKey(item).get()).is(eatToUnlockTag))
                 *///?}
                 .orElse(false);
+    }
+
+    public Map<ResourceLocation, String> getVisualVariantsFor(ResourceLocation rawTargetId) {
+        return visualVariantCache.computeIfAbsent(rawTargetId, target -> {
+            Map<ResourceLocation, String> result = new LinkedHashMap<>();
+            for (List<Object> entries : resolvedCategoryEntries.values()) {
+                for (Object entry : entries) {
+                    if (!(entry instanceof GuideEntry ge) || ge.visualVariants() == null) continue;
+                    String match = null;
+                    for (EntryVariantData vd : ge.visualVariants()) {
+                        if (!vd.containsComponent(target)) continue;
+                        if (match != null) {
+                            match = null;
+                            break;
+                        }
+                        match = vd.variantId();
+                    }
+                    if (match != null) result.put(ge.id(), match);
+                }
+            }
+            return result;
+        });
     }
 
     public Set<ResourceLocation> getEntriesTriggeredBy(ResourceLocation triggerId) {
@@ -412,6 +435,7 @@ public class ServerFieldGuideManager extends SimplePreparableReloadListener<Serv
     private void resolveAllCategories() {
         resolvedCategoryEntries.clear();
         canonicalIdCache.clear();
+        visualVariantCache.clear();
         hasEntryCache.clear();
         Set<String> allCompositeComponents = new HashSet<>();
 

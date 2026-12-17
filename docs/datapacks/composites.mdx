@@ -67,16 +67,18 @@ If you want a single entry to feature multiple cycleable images or structures (e
 * `display`: The primary entity or block ID to represent this entry in the UI.
 * `components`: An array of entity/block/item IDs that make up this composite entry.
 * `structure_nbt` / `render`: Used for a single-image composite.
-* `visual_variants`: An array of variant objects that create interactive tabs on the entry page. Each variant needs a `variant_id` and `display_name`, plus exactly one display source:
+* `visual_variants`: An array of variant objects that create interactive tabs on the entry page. Each variant needs a `variant_id` and an optional `display_name` (defaults to the `variant_id` in Title Case), plus exactly one display source:
     * `structure_nbt` and/or `render`: render a multi-block structure (as above).
     * `entity`: render a mob by its entity ID (e.g. `"minecraft:husk"`). Optionally add `nbt` (an SNBT string like `"{IsBaby:1b}"`) to configure it.
     * `block`: render a single block by ID.
     * `item`: render an item by ID.
-    * `components` (optional): the entity/block/item IDs belonging to this variant, used to unlock it when scanned. Defaults to the variant's `entity`/`block`/`item` (or its `render` blocks). Scanning any listed target unlocks that specific variant.
+    * `components` (optional): the entity/block/item IDs belonging to this variant, used to unlock it. Defaults to the variant's `entity`/`block`/`item` (or its `render` blocks). Scanning any listed target unlocks that specific variant, as does obtaining, eating, or killing one when the entry allows that trigger.
 
 This lets you group mobs, blocks, and items from different mods/namespaces under one entry — for example consolidating several mods' palm trees, the maple-tree color variants of Biomes O' Plenty and Mystic's Biomes, or related mobs that other mods register as separate entities.
 
-When a variant uses `entity`/`block`/`item`, its **name, description, loot, and stats (alignment, health, armor) are taken from that target automatically** (so each grouped mob/block/item shows its own info instead of the base entry's). You can still override per variant with a custom in-book edit or the lang keys `fieldguide.<type>.<path>.<variant_id>.description` and `fieldguide.name.<type>.<path>.<variant_id>`.
+When a variant uses `entity`/`block`/`item`, its **description, loot, and stats (alignment, health, armor) are taken from that target automatically** (so each grouped mob/block/item shows its own info instead of the base entry's). You can still override a variant's description with a custom in-book edit or the lang key `fieldguide.<type>.<path>.<variant_id>.description`. The entry-wide description key (`fieldguide.<namespace>.<path>.description`) applies to every variant that has no description key of its own.
+
+On the entry page, the title stays the entry's name and the selected variant's label (a custom name, or else its `display_name`) is shown beneath it.
 
 ```json
 {

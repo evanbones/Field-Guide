@@ -114,7 +114,7 @@ public class FieldGuideEntryScreen extends BookScreen {
 
     private static Component getTitleForEntry(Object entry) {
         if (ClientFieldGuideManager.isUnlocked(entry) || ServerConfig.get().showUndiscoveredNames) {
-            return ClientFieldGuideManager.getEntryName(entry);
+            return ClientTextManager.getInstance().getEntryName(entry);
         }
         return Component.translatable("fieldguide.undiscovered");
     }
@@ -253,13 +253,13 @@ public class FieldGuideEntryScreen extends BookScreen {
         setupFriendMoonWidget(unlocked);
 
         Category entryCategory = ClientFieldGuideManager.getInstance().getCategoryForEntry(entry);
-        if (unlocked && ServerConfig.get().canCopyEntry(ClientFieldGuideManager.getEntryId(entry), entryCategory != null ? entryCategory.getId() : null)) {
+        if (unlocked && ServerConfig.get().canCopyEntry(EntryResolver.getEntryId(entry), entryCategory != null ? entryCategory.getId() : null)) {
             boolean hasPaper = this.minecraft != null && this.minecraft.player != null && (this.minecraft.player.isCreative() || this.minecraft.player.getInventory().contains(Items.PAPER.getDefaultInstance()));
             boolean canCopy = hasPaper || (this.minecraft != null && this.minecraft.player != null && this.minecraft.player.isCreative());
 
             PageTurnButton copyBtn = new PageTurnButton(this.bounds.right() - 13, this.bounds.bottom() - 56, 24, 24, ClientConstants.COPY_SPRITES, (btn) -> {
                 if (canCopy) {
-                    ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+                    ResourceLocation id = EntryResolver.getEntryId(entry);
                     if (id != null) {
                         Services.NETWORK.sendToServer(new CopyPagePacket(id));
                         this.onClose();
@@ -309,7 +309,7 @@ public class FieldGuideEntryScreen extends BookScreen {
         }
 
         this.friendMoonWidget = new FriendMoonWidget(iconX, iconY, iconSize, dialogues,
-                () -> ClientFieldGuideManager.getEntryDescription(entry, this.initialVariant));
+                () -> ClientTextManager.getInstance().getEntryDescription(entry, this.initialVariant));
         this.addRenderableWidget(this.friendMoonWidget);
         updateWidgetVisibility();
     }
@@ -329,11 +329,11 @@ public class FieldGuideEntryScreen extends BookScreen {
         int textAreaWidth = this.rightPageBounds.width() - 12;
 
         if (unlocked) {
-            String initialName = ClientFieldGuideManager.getEntryName(entry).getString();
+            String initialName = ClientTextManager.getInstance().getEntryName(entry).getString();
             if (!ServerConfig.get().disableEditingNames) {
                 int nameWidth = getNameWidth();
                 AbstractWidget nameWidget = ScholarCompat.createTextField(this.font, textX, titleY, nameWidth, LINE_HEIGHT, initialName, ClientConfig.get().getTextTitleColorInt(), nameWidth, FieldGuideLimits.MAX_ENTRY_NAME_LENGTH,
-                        newName -> ClientFieldGuideManager.setCustomName(entry, newName), false);
+                        newName -> ClientTextManager.getInstance().setCustomName(entry, newName), false);
                 this.addTextInput(nameWidget);
             }
 
@@ -346,7 +346,7 @@ public class FieldGuideEntryScreen extends BookScreen {
 
                 AbstractWidget variantWidget = ScholarCompat.createTextField(this.font, textX, currentY, textAreaWidth, LINE_HEIGHT, initialVariantName, ClientConfig.get().getTextMutedColorInt(), textAreaWidth, FieldGuideLimits.MAX_ENTRY_NAME_LENGTH,
                         newName -> {
-                            ResourceLocation entryId = ClientFieldGuideManager.getEntryId(entry);
+                            ResourceLocation entryId = EntryResolver.getEntryId(entry);
                             if (entryId != null) {
                                 ProgressManager.getInstance().setCustomVariantName(entryId, variantId, newName);
                             }
@@ -374,10 +374,10 @@ public class FieldGuideEntryScreen extends BookScreen {
             this.descY = textY;
             this.descW = textAreaWidth;
 
-            String initialDesc = ClientFieldGuideManager.getEntryDescription(entry, this.initialVariant);
+            String initialDesc = ClientTextManager.getInstance().getEntryDescription(entry, this.initialVariant);
             if (!ServerConfig.get().disableEditingDescriptions) {
                 this.descriptionWidget = ScholarCompat.createTextArea(this.font, textX, textY, textAreaWidth, textAreaHeight, maxLines, LINE_HEIGHT, ClientConfig.get().getTextColorInt(), true, FieldGuideLimits.MAX_ENTRY_DESCRIPTION_LENGTH, initialDesc,
-                        newDesc -> ClientFieldGuideManager.setCustomDescription(entry, this.initialVariant, newDesc));
+                        newDesc -> ClientTextManager.getInstance().setCustomDescription(entry, this.initialVariant, newDesc));
                 this.addTextInput(this.descriptionWidget);
             }
         }
@@ -421,7 +421,7 @@ public class FieldGuideEntryScreen extends BookScreen {
         Object renderEntry = EntryResolver.resolveCoreEntry(entry);
 
         if (isCobblemon(entry)) {
-            ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+            ResourceLocation id = EntryResolver.getEntryId(entry);
             this.renderedEntity = ClientFieldGuideCobblemonCompat.getDummyPokemon(id, this.minecraft.level);
         } else if (renderEntry instanceof EntityType<?> type) {
             try {
@@ -457,7 +457,7 @@ public class FieldGuideEntryScreen extends BookScreen {
                         if (this.entityVariants.get(i).id().equals(this.initialVariant)) {
                             this.currentVariantIndex = i;
                             if (isCobblemon(entry) && this.minecraft != null) {
-                                ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+                                ResourceLocation id = EntryResolver.getEntryId(entry);
                                 this.renderedEntity = ClientFieldGuideCobblemonCompat.getDummyVariant(id, this.initialVariant, this.minecraft.level);
                             } else {
                                 provider.apply((Mob) this.renderedEntity, this.entityVariants.get(i));
@@ -643,7 +643,7 @@ public class FieldGuideEntryScreen extends BookScreen {
     }
 
     private Component getVariantName(VariantDef variant) {
-        String customName = ProgressManager.getInstance().getCustomName(ClientFieldGuideManager.getEntryId(entry).toString() + "#" + variant.id());
+        String customName = ProgressManager.getInstance().getCustomName(EntryResolver.getEntryId(entry).toString() + "#" + variant.id());
         if (customName != null) return Component.literal(customName);
         if (variant.value() instanceof EntryVariantData vd && vd.displayName() != null) return vd.displayName();
         return FieldGuideVariantManager.getVariantDisplayName(variant);
@@ -712,7 +712,7 @@ public class FieldGuideEntryScreen extends BookScreen {
     }
 
     private void renderStaticNames(GuiGraphics guiGraphics) {
-        String name = ClientFieldGuideManager.getEntryName(entry).getString();
+        String name = ClientTextManager.getInstance().getEntryName(entry).getString();
         guiGraphics.drawString(this.font, GuiCompat.ellipsize(this.font, name, getNameWidth()), titleX(), titleY(), ClientConfig.get().getTextTitleColorInt(), false);
 
         VariantDef variant = currentVariant();
@@ -731,7 +731,7 @@ public class FieldGuideEntryScreen extends BookScreen {
         this.descY = textY;
         this.descW = staticTextWidth();
         if (!NoMansLandCompat.isReplayActive()) {
-            GuiCompat.textWithWordWrap(guiGraphics, font, Component.literal(ClientFieldGuideManager.getEntryDescription(entry)), descX, descY, descW, ClientConfig.get().getTextColorInt());
+            GuiCompat.textWithWordWrap(guiGraphics, font, Component.literal(ClientTextManager.getInstance().getEntryDescription(entry)), descX, descY, descW, ClientConfig.get().getTextColorInt());
         }
     }
 

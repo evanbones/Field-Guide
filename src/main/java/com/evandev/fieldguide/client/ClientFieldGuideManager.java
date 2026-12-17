@@ -20,7 +20,6 @@ import com.evandev.fieldguide.entry.EntryResolver;
 import com.evandev.fieldguide.network.ProgressUpdatePacket;
 import com.evandev.fieldguide.variant.FieldGuideVariantManager;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
@@ -47,10 +46,6 @@ public class ClientFieldGuideManager implements ResourceManagerReloadListener {
         EntryRenderHelper.clearCache();
     }
 
-    public static ResourceLocation getEntryId(Object entry) {
-        return EntryResolver.getEntryId(entry);
-    }
-
     public static boolean hideFromSearch(Object entry) {
         return ServerConfig.get().hideUndiscoveredFromSearch && !isUnlocked(entry);
     }
@@ -60,7 +55,7 @@ public class ClientFieldGuideManager implements ResourceManagerReloadListener {
     }
 
     public static boolean isVariantUnlocked(Object entry, String variantId) {
-        ResourceLocation id = getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id == null) return false;
         return EntryResolver.isUnlocked(ProgressManager.getInstance().getUnlockedEntries(), id, null, variantId);
     }
@@ -71,42 +66,6 @@ public class ClientFieldGuideManager implements ResourceManagerReloadListener {
 
     public static void markAsSeen(Object entry) {
         ProgressManager.getInstance().markAsSeen(entry);
-    }
-
-    public static String getEntryDescription(Object entry) {
-        return ClientTextManager.getInstance().getEntryDescription(entry, null);
-    }
-
-    public static String getEntryDescription(Object entry, String variantId) {
-        return ClientTextManager.getInstance().getEntryDescription(entry, variantId);
-    }
-
-    public static void setCustomDescription(Object entry, String desc) {
-        ClientTextManager.getInstance().setCustomDescription(entry, null, desc);
-    }
-
-    public static void setCustomDescription(Object entry, String variantId, String desc) {
-        ClientTextManager.getInstance().setCustomDescription(entry, variantId, desc);
-    }
-
-    public static void setCustomName(Object entry, String name) {
-        ClientTextManager.getInstance().setCustomName(entry, name);
-    }
-
-    public static Component getEntryName(Object entry) {
-        return ClientTextManager.getInstance().getEntryName(entry);
-    }
-
-    public static Component getEntryName(Object entry, String variantId) {
-        return ClientTextManager.getInstance().getEntryName(entry, variantId);
-    }
-
-    public static String getDefaultName(Object entry) {
-        return ClientTextManager.getInstance().getDefaultName(entry);
-    }
-
-    public static Component getDefaultNameComponent(Object entry) {
-        return ClientTextManager.getInstance().getDefaultNameComponent(entry);
     }
 
     public static Map<ResourceLocation, Category> getCategories() {
@@ -277,7 +236,7 @@ public class ClientFieldGuideManager implements ResourceManagerReloadListener {
     }
 
     public List<ResourceLocation> getResolvedBiomes(Object entry, String variantId) {
-        ResourceLocation entryId = getEntryId(entry);
+        ResourceLocation entryId = EntryResolver.getEntryId(entry);
         if (entryId == null) return Collections.emptyList();
 
         String cacheKey = entryId.toString();

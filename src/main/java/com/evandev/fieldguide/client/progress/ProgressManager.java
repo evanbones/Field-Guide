@@ -198,9 +198,8 @@ public class ProgressManager {
 
         List<Object> entries = ClientFieldGuideManager.getValidEntries();
         for (Object entry : entries) {
-            if (id.equals(ClientFieldGuideManager.getEntryId(entry))) return entry;
+            if (id.equals(EntryResolver.getEntryId(entry))) return entry;
         }
-        // Unlocks granted by a composite's own id are stored unprefixed.
         for (Object entry : entries) {
             if (entry instanceof GuideEntry ge && id.equals(ge.id())) return entry;
         }
@@ -208,13 +207,13 @@ public class ProgressManager {
     }
 
     public boolean isUnlocked(Object entry) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id == null) return false;
         return EntryResolver.isUnlocked(unlockedEntries, id, null, null);
     }
 
     public boolean isNew(Object entry) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id == null) return false;
         String idStr = id.toString();
         String rawIdStr = EntryResolver.getRawId(id).toString();
@@ -232,24 +231,24 @@ public class ProgressManager {
     }
 
     public long getDiscoveryTime(Object entry) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         return id != null ? discoveryTimes.getOrDefault(id.toString(), 0L) : 0L;
     }
 
     public long getDiscoveryGameTime(Object entry) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         return id != null ? discoveryGameTimes.getOrDefault(id.toString(), 0L) : 0L;
     }
 
     public void markAsSeen(Object entry) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id != null && seenEntries.add(id.toString())) {
             Services.NETWORK.sendToServer(new MarkSeenPacket(id));
         }
     }
 
     public String getCustomName(Object entry) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         return id != null ? getCustomName(id.toString()) : null;
     }
 
@@ -258,7 +257,7 @@ public class ProgressManager {
     }
 
     public void setCustomName(Object entry, String name) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id != null) {
             setCustomVariantName(id, null, name);
         }
@@ -284,7 +283,7 @@ public class ProgressManager {
     }
 
     public String getCustomDescription(Object entry, String variantId) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id == null) return null;
         String key = id.toString();
         if (variantId != null && !variantId.isEmpty()) {
@@ -298,7 +297,7 @@ public class ProgressManager {
     }
 
     public void setCustomDescription(Object entry, String variantId, String desc) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id != null) {
             String key = id.toString();
             if (variantId != null && !variantId.isEmpty()) {
@@ -310,7 +309,7 @@ public class ProgressManager {
     }
 
     public String getSelectedVariant(Object entry) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         return id != null ? getSelectedVariant(id) : null;
     }
 
@@ -319,7 +318,7 @@ public class ProgressManager {
     }
 
     public void setSelectedVariant(Object entry, String variantId) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id != null) {
             setSelectedVariant(id, variantId);
         }
@@ -339,7 +338,7 @@ public class ProgressManager {
     }
 
     public ItemStack getPhotograph(Object entry, String variantId) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id != null) {
             String key = id.toString();
             if (variantId != null && !variantId.isEmpty()) {
@@ -366,7 +365,7 @@ public class ProgressManager {
     }
 
     public void setPhotograph(Object entry, int slot, ItemStack stack, String variantId) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id != null) {
             String key = id.toString();
             if (variantId != null && !variantId.isEmpty()) {
@@ -544,7 +543,7 @@ public class ProgressManager {
             String missingName = I18n.get("fieldguide.unknown");
 
             for (Object entry : ClientFieldGuideManager.getValidEntries()) {
-                ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+                ResourceLocation id = EntryResolver.getEntryId(entry);
                 if (id == null) continue;
 
                 ResourceLocation prefixedId = EntryResolver.getEntryId(entry, true);

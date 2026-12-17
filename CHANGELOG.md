@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.27.5] - 2026-12-17
+
+### Changed
+
+- A composite variant's `display_name` is now optional and defaults to its `variant_id` in Title Case.
+
+### Fixed
+
+- Obtaining the item of a composite entry's block or item variant now unlocks that variant, not just the entry.
+- A composite entry's description lang key now applies to every variant that doesn't have its own description.
+
 ## [1.27.4] - 2026-12-17
 
 ### Changed

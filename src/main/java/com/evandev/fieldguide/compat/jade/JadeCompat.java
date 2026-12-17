@@ -1,5 +1,6 @@
 package com.evandev.fieldguide.compat.jade;
 
+import com.evandev.fieldguide.entry.EntryResolver;
 import com.evandev.fieldguide.api.GuideEntry;
 import com.evandev.fieldguide.client.ClientFieldGuideManager;
 import com.evandev.fieldguide.api.variant.VariantDef;
@@ -73,7 +74,7 @@ class JadeCompat {
         ClientFieldGuideManager manager = ClientFieldGuideManager.getInstance();
         for (Object entry : manager.getEntriesForTarget(FieldGuideRaytracer.resolveEntityTarget(mob))) {
             if (manager.getCategoryForEntry(entry) == null) continue;
-            String custom = ProgressManager.getInstance().getCustomName(ClientFieldGuideManager.getEntryId(entry) + "#" + variantId);
+            String custom = ProgressManager.getInstance().getCustomName(EntryResolver.getEntryId(entry) + "#" + variantId);
             if (custom != null) return Component.literal(custom);
         }
         return null;

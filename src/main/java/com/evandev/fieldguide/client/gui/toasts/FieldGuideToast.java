@@ -1,11 +1,11 @@
 package com.evandev.fieldguide.client.gui.toasts;
 
+import com.evandev.fieldguide.client.manager.ClientTextManager;
 import com.evandev.fieldguide.Constants;
 import com.evandev.fieldguide.api.EntryVariantData;
 import com.evandev.fieldguide.api.GuideEntry;
 import com.evandev.fieldguide.api.variant.VariantDef;
 import com.evandev.fieldguide.api.variant.VariantProvider;
-import com.evandev.fieldguide.client.ClientFieldGuideManager;
 import com.evandev.fieldguide.client.gui.util.EntryRenderHelper;
 import com.evandev.fieldguide.client.gui.util.GuiCompat;
 import com.evandev.fieldguide.client.progress.ProgressManager;
@@ -78,8 +78,8 @@ public class FieldGuideToast implements Toast {
     *///?}
 
         Component name = (this.variantId != null && !this.variantId.isEmpty())
-                ? ClientFieldGuideManager.getEntryName(entry, this.variantId)
-                : ClientFieldGuideManager.getEntryName(entry);
+                ? ClientTextManager.getInstance().getEntryName(entry, this.variantId)
+                : ClientTextManager.getInstance().getEntryName(entry);
         Component discovered = Component.translatable("fieldguide.toast.discovered");
 
         //? if <26.1 {

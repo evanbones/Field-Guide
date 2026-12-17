@@ -1,5 +1,6 @@
 package com.evandev.fieldguide.client.render;
 
+import com.evandev.fieldguide.entry.EntryResolver;
 import com.evandev.fieldguide.api.GuideEntry;
 import com.evandev.fieldguide.client.ClientFieldGuideManager;
 import com.evandev.fieldguide.client.progress.ProgressManager;
@@ -630,7 +631,7 @@ public final class DiscoveryOverlayRenderer {
             if (!FieldGuideScanManager.needsVariantScan(entry, id)) {
                 return 0;
             }
-            ResourceLocation entryId = ClientFieldGuideManager.getEntryId(entry);
+            ResourceLocation entryId = EntryResolver.getEntryId(entry);
             if (entryId != null && !ProgressManager.getInstance().canScanToUnlock(entryId)) {
                 return 0;
             }
@@ -656,7 +657,7 @@ public final class DiscoveryOverlayRenderer {
             if (!FieldGuideScanManager.needsVariantScan(entry, rawId, mc.level, pos)) {
                 return false;
             }
-            ResourceLocation entryId = ClientFieldGuideManager.getEntryId(entry);
+            ResourceLocation entryId = EntryResolver.getEntryId(entry);
             return entryId == null || ProgressManager.getInstance().canScanToUnlock(entryId);
         } catch (Exception e) {
             return false;
@@ -679,7 +680,7 @@ public final class DiscoveryOverlayRenderer {
             if (!FieldGuideScanManager.needsVariantScan(entry, id, mc.level, entity.blockPosition())) {
                 return false;
             }
-            ResourceLocation entryId = ClientFieldGuideManager.getEntryId(entry);
+            ResourceLocation entryId = EntryResolver.getEntryId(entry);
             return entryId == null || ProgressManager.getInstance().canScanToUnlock(entryId);
         } catch (Exception e) {
             return false;

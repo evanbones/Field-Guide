@@ -1,5 +1,6 @@
 package com.evandev.fieldguide.client.gui.screens;
 
+import com.evandev.fieldguide.client.manager.ClientTextManager;
 import com.evandev.fieldguide.Constants;
 import com.evandev.fieldguide.api.Category;
 import com.evandev.fieldguide.api.EntryVariantData;
@@ -776,7 +777,7 @@ public class FieldGuideCategoryScreen extends BookScreen {
     }
 
     private Entity getCachedEntity(Object entry) {
-        ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+        ResourceLocation id = EntryResolver.getEntryId(entry);
         if (id == null) return null;
 
         Entity entity = entryCache.get(id);
@@ -832,7 +833,7 @@ public class FieldGuideCategoryScreen extends BookScreen {
 
     private void renderEntryTooltip(GuiGraphics guiGraphics, Object entry, int mouseX, int mouseY, boolean unlocked) {
         if (unlocked || ServerConfig.get().showUndiscoveredNames) {
-            Component name = ClientFieldGuideManager.getEntryName(entry);
+            Component name = ClientTextManager.getInstance().getEntryName(entry);
             List<Component> tooltip = new ArrayList<>();
             tooltip.add(name);
 
@@ -858,7 +859,7 @@ public class FieldGuideCategoryScreen extends BookScreen {
             }
 
             if (this.minecraft.options.advancedItemTooltips) {
-                ResourceLocation id = ClientFieldGuideManager.getEntryId(entry);
+                ResourceLocation id = EntryResolver.getEntryId(entry);
                 if (id != null) {
                     tooltip.add(Component.literal(id.toString()).withStyle(ChatFormatting.DARK_GRAY));
                 }

@@ -1,8 +1,8 @@
 ### Changed
 
-- Improved scan overlay performance.
+- A composite variant's `display_name` is now optional and defaults to its `variant_id` in Title Case.
 
 ### Fixed
 
-- Quark's Pink Petals on water no longer show as a separate entry from Pink Petals.
-- Movement mods like InvMove no longer let you walk while typing in the Journal or an entry's name and description.
+- Obtaining the item of a composite entry's block or item variant now unlocks that variant, not just the entry.
+- A composite entry's description lang key now applies to every variant that doesn't have its own description.

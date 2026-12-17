@@ -16,7 +16,7 @@ import java.util.List;
 
 public record EntryVariantData(
         String variantId,
-        Component displayName,
+        @Nullable Component displayName,
         DisplayType displayType,
         @Nullable StructureData structureData,
         @Nullable ResourceLocation displayId,
@@ -27,7 +27,7 @@ public record EntryVariantData(
     public static final StreamCodec<RegistryFriendlyByteBuf, EntryVariantData> STREAM_CODEC = StreamCodec.of(
             (buf, data) -> {
                 buf.writeUtf(data.variantId());
-                ComponentSerialization.TRUSTED_STREAM_CODEC.encode(buf, data.displayName());
+                buf.writeNullable(data.displayName(), (b, name) -> ComponentSerialization.TRUSTED_STREAM_CODEC.encode((RegistryFriendlyByteBuf) b, name));
                 buf.writeEnum(data.displayType());
                 buf.writeNullable(data.structureData(), (nb, sd) -> {
                     nb.writeNullable(sd.structureNbt(), FriendlyByteBuf::writeResourceLocation);
@@ -40,7 +40,7 @@ public record EntryVariantData(
             },
             buf -> new EntryVariantData(
                     buf.readUtf(),
-                    ComponentSerialization.TRUSTED_STREAM_CODEC.decode(buf),
+                    buf.readNullable(b -> ComponentSerialization.TRUSTED_STREAM_CODEC.decode((RegistryFriendlyByteBuf) b)),
                     buf.readEnum(DisplayType.class),
                     buf.readNullable(nb -> new StructureData(
                             nb.readNullable(FriendlyByteBuf::readResourceLocation),
