@@ -323,6 +323,8 @@ public class ScanOverlayRenderer {
         *///?}
 
         //? if <26.1 {
+        float scanLimitY = fillHeight >= 1.0f ? 10000.0f : (float) globalScanLimitY;
+        setScanUniforms(poseStack, camPos, scanLimitY, 1.0F, 1.0F, 1.0F, 1.0F);
         MultiBufferSource depthSource = new ScanBufferSourceWrapper(bufferSource, 1, 1, 1, 1, true, false);
         //?} else {
         /*BlockModelRenderState blockRenderState = new BlockModelRenderState();
@@ -351,24 +353,15 @@ public class ScanOverlayRenderer {
                 /*resolver.update(blockRenderState, state, BlockDisplayContext.create());
                 *///?}
 
-                //? if <26.1 {
-                float localScanLimitY = fillHeight >= 1.0f ? 10000.0f : (float) (globalScanLimitY - pos.getY());
-
-                if (ModRenderTypes.SCAN_BLOCK_SHADER != null) {
-                    ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("ScanLimitY").set(localScanLimitY);
-                    Matrix4f modelViewMat = new Matrix4f(poseStack.last().pose());
-                    ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("InverseModelViewMat").set(modelViewMat.invert());
-                    if (ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("ColorModulator") != null) {
-                        ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("ColorModulator").set(1.0F, 1.0F, 1.0F, 1.0F);
-                //?} else {
+                //? if >=26.1 {
                 /*if (!blockRenderState.tintLayers().isEmpty()) {
                     for (int i = 0; i < blockRenderState.tintLayers().size(); i++) {
                         blockRenderState.tintLayers().set(i, -1);
-                *///?}
                     }
-                //? if <26.1 {
                 }
+                *///?}
 
+                //? if <26.1 {
                 if (state.getRenderShape() == RenderShape.MODEL) {
                     RenderType type = ItemBlockRenderTypes.getRenderType(state, false);
                     renderBlockModelAsShell(mc, state, pos, poseStack, depthSource.getBuffer(type), blocksToRender);
@@ -376,21 +369,20 @@ public class ScanOverlayRenderer {
                     mc.getBlockRenderer().renderSingleBlock(state, poseStack, depthSource, 15728880, OverlayTexture.pack(0, 10));
                 }
                 //?} else {
-                /*}
-
-                ScanNodeCollector.cullFaces = getHiddenFaces(mc, pos, blocksToRender);
+                /*ScanNodeCollector.cullFaces = getHiddenFaces(mc, pos, blocksToRender);
                 blockRenderState.submit(poseStack, depthCollector, 15728880, OverlayTexture.NO_OVERLAY, 0);
                 blockRenderState.submit(poseStack, tintedCollector, 15728880, OverlayTexture.NO_OVERLAY, 0);
                 ScanNodeCollector.cullFaces = Set.of();
                 *///?}
 
                 poseStack.popPose();
-        //? if <26.1 {
-                bufferSource.endBatch();
             }
         }
+        //? if <26.1 {
+        bufferSource.endBatch();
 
         MultiBufferSource tintedSource = new ScanBufferSourceWrapper(bufferSource, red, green, blue, alpha, false, false);
+        setScanUniforms(poseStack, camPos, scanLimitY, red, green, blue, alpha);
 
         for (BlockPos pos : blocksToRender) {
             BlockState state = mc.level.getBlockState(pos);
@@ -403,17 +395,6 @@ public class ScanOverlayRenderer {
                 poseStack.pushPose();
                 poseStack.translate(x, y, z);
 
-                float localScanLimitY = fillHeight >= 1.0f ? 10000.0f : (float) (globalScanLimitY - pos.getY());
-
-                if (ModRenderTypes.SCAN_BLOCK_SHADER != null) {
-                    ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("ScanLimitY").set(localScanLimitY);
-                    Matrix4f modelViewMat = new Matrix4f(poseStack.last().pose());
-                    ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("InverseModelViewMat").set(modelViewMat.invert());
-                    if (ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("ColorModulator") != null) {
-                        ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("ColorModulator").set(red, green, blue, alpha);
-                    }
-                }
-
                 if (state.getRenderShape() == RenderShape.MODEL) {
                     RenderType typeColor = ItemBlockRenderTypes.getRenderType(state, false);
                     renderBlockModelAsShell(mc, state, pos, poseStack, tintedSource.getBuffer(typeColor), blocksToRender);
@@ -422,11 +403,26 @@ public class ScanOverlayRenderer {
                 }
 
                 poseStack.popPose();
-                bufferSource.endBatch();
-        //?}
             }
         }
+        bufferSource.endBatch();
+        //?}
     }
+
+    //? if <26.1 {
+    private static void setScanUniforms(PoseStack poseStack, Vec3 camPos, float scanLimitY, float red, float green, float blue, float alpha) {
+        if (ModRenderTypes.SCAN_BLOCK_SHADER == null) return;
+        poseStack.pushPose();
+        poseStack.translate(-camPos.x, -camPos.y, -camPos.z);
+        Matrix4f worldToLocal = new Matrix4f(poseStack.last().pose()).invert();
+        poseStack.popPose();
+        ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("ScanLimitY").set(scanLimitY);
+        ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("InverseModelViewMat").set(worldToLocal);
+        if (ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("ColorModulator") != null) {
+            ModRenderTypes.SCAN_BLOCK_SHADER.getUniform("ColorModulator").set(red, green, blue, alpha);
+        }
+    }
+    //?}
 
     //? if >=26.1 {
     /*protected static Set<Direction> getHiddenFaces(Minecraft mc, BlockPos pos, Set<BlockPos> blocksToRender) {

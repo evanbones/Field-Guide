@@ -12,15 +12,23 @@ import com.evandev.fieldguide.compat.nomansland.NoMansLandCompat;
 import com.evandev.fieldguide.config.ServerConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ImageButton;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
+import com.evandev.fieldguide.client.gui.widget.BookTextAreaWidget;
+import com.evandev.fieldguide.client.gui.widget.BookTextFieldWidget;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.Comparator;
 import java.util.List;
 
@@ -51,6 +59,8 @@ public abstract class BookScreen extends Screen {
     private Button tabUpButton;
     private Button tabDownButton;
     private Category selectedCategory;
+    private final Set<GuiEventListener> textInputs = Collections.newSetFromMap(new WeakHashMap<>());
+    private final EditBox typingMarker = new EditBox(Minecraft.getInstance().font, 0, 0, 0, 0, Component.empty());
 
     protected BookScreen(Component title) {
         super(title);
@@ -64,6 +74,25 @@ public abstract class BookScreen extends Screen {
         this.rightPageBounds = new Bounds(this.leftPageBounds.right() + 1, leftPageBounds.top(), PAGE_WIDTH, PAGE_HEIGHT);
 
         initCategories();
+    }
+
+    protected <T extends AbstractWidget> T addTextInput(T widget) {
+        textInputs.add(widget);
+        return this.addRenderableWidget(widget);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        typingMarker.setFocused(isTyping());
+    }
+
+    private boolean isTyping() {
+        GuiEventListener focused = this.getFocused();
+        if (focused == null || !focused.isFocused() || !textInputs.contains(focused)) return false;
+        if (focused instanceof BookTextAreaWidget area) return area.isEditable();
+        if (focused instanceof BookTextFieldWidget field) return field.isEditable();
+        return true;
     }
 
     @Override

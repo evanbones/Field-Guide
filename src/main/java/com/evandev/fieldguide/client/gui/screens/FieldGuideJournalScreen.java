@@ -62,7 +62,7 @@ public class FieldGuideJournalScreen extends BookScreen {
             String jTitle = manager.getJournalTitle();
             int jtWidth = Math.max(100, this.font.width(jTitle.isEmpty() ? "Journal" : jTitle));
             AbstractWidget journalTitleWidget = ScholarCompat.createTextField(this.font, this.leftPageBounds.x_center() - jtWidth / 2, this.leftPageBounds.top() + 36, jtWidth, font.lineHeight, jTitle, ClientConfig.get().getTextTitleColorInt(), 100, FieldGuideLimits.MAX_JOURNAL_TITLE_LENGTH, manager::setJournalTitle, true);
-            this.addRenderableWidget(journalTitleWidget);
+            this.addTextInput(journalTitleWidget);
         } else {
             JournalPage lPage = pages.get(currentSpread * 2 - 1);
 
@@ -75,8 +75,8 @@ public class FieldGuideJournalScreen extends BookScreen {
                 lPage.content = text;
                 manager.saveJournal();
             });
-            this.addRenderableWidget(leftTitleWidget);
-            this.addRenderableWidget(leftContentWidget);
+            this.addTextInput(leftTitleWidget);
+            this.addTextInput(leftContentWidget);
         }
 
         // Right Page
@@ -92,8 +92,8 @@ public class FieldGuideJournalScreen extends BookScreen {
             manager.saveJournal();
         });
 
-        this.addRenderableWidget(rightTitleWidget);
-        this.addRenderableWidget(rightContentWidget);
+        this.addTextInput(rightTitleWidget);
+        this.addTextInput(rightContentWidget);
 
         // Navigation
         PageTurnButton prevButton = new PageTurnButton(this.bounds.left() + 15, this.leftPageBounds.bottom() - 15, 16, 16, ClientConstants.PREV_PAGE_SPRITES, b -> changeSpread(-1));

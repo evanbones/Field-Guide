@@ -334,7 +334,7 @@ public class FieldGuideEntryScreen extends BookScreen {
                 int nameWidth = getNameWidth();
                 AbstractWidget nameWidget = ScholarCompat.createTextField(this.font, textX, titleY, nameWidth, LINE_HEIGHT, initialName, ClientConfig.get().getTextTitleColorInt(), nameWidth, FieldGuideLimits.MAX_ENTRY_NAME_LENGTH,
                         newName -> ClientFieldGuideManager.setCustomName(entry, newName), false);
-                this.addRenderableWidget(nameWidget);
+                this.addTextInput(nameWidget);
             }
 
             int currentY = titleY + LINE_HEIGHT + 2;
@@ -351,7 +351,7 @@ public class FieldGuideEntryScreen extends BookScreen {
                                 ProgressManager.getInstance().setCustomVariantName(entryId, variantId, newName);
                             }
                         }, false);
-                this.addRenderableWidget(variantWidget);
+                this.addTextInput(variantWidget);
                 currentY += LINE_HEIGHT;
             }
 
@@ -378,7 +378,7 @@ public class FieldGuideEntryScreen extends BookScreen {
             if (!ServerConfig.get().disableEditingDescriptions) {
                 this.descriptionWidget = ScholarCompat.createTextArea(this.font, textX, textY, textAreaWidth, textAreaHeight, maxLines, LINE_HEIGHT, ClientConfig.get().getTextColorInt(), true, FieldGuideLimits.MAX_ENTRY_DESCRIPTION_LENGTH, initialDesc,
                         newDesc -> ClientFieldGuideManager.setCustomDescription(entry, this.initialVariant, newDesc));
-                this.addRenderableWidget(this.descriptionWidget);
+                this.addTextInput(this.descriptionWidget);
             }
         }
     }

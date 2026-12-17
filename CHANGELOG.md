@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.27.4] - 2026-12-17
+
+### Changed
+
+- Improved scan overlay performance.
+
+### Fixed
+
+- Quark's Pink Petals on water no longer show as a separate entry from Pink Petals.
+- Movement mods like InvMove no longer let you walk while typing in the Journal or an entry's name and description.
+
 ## [1.27.3] - 2026-12-13
 
 ### Fixed
