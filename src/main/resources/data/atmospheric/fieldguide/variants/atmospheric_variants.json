@@ -31,15 +31,15 @@
       "variants": [
         {
           "id": "atmospheric:desert",
-          "nbt": "{variant: \"atmospheric:desert\"}"
+          "nbt": "{BlueprintTrackedData: [{Id: \"atmospheric:camel_variant\", ResourceLocation: \"atmospheric:desert\"}]}"
         },
         {
           "id": "atmospheric:arid",
-          "nbt": "{variant: \"atmospheric:arid\"}"
+          "nbt": "{BlueprintTrackedData: [{Id: \"atmospheric:camel_variant\", ResourceLocation: \"atmospheric:arid\"}]}"
         },
         {
           "id": "atmospheric:hybrid",
-          "nbt": "{variant: \"atmospheric:hybrid\"}"
+          "nbt": "{BlueprintTrackedData: [{Id: \"atmospheric:camel_variant\", ResourceLocation: \"atmospheric:hybrid\"}]}"
         }
       ]
     },
