@@ -1,4 +1,4 @@
 ### Fixed
 
-- Atmospheric camel variants not working porperly.
+- Atmospheric camel variants not working properly.
 - Workaround for Fancy Notify crash.

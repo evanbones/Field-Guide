@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Atmospheric camel variants not working porperly.
+- Atmospheric camel variants not working properly.
 - Workaround for Fancy Notify crash.
 
 ## [1.27.5] - 2026-12-17
